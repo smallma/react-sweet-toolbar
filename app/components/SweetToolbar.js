@@ -1,14 +1,14 @@
 import React from 'react';
 import classNames from 'classnames';
 
-import ReactDOM from 'react-dom';
-import * as IconFa from 'react-icons/lib/fa';
-import * as IconMd from 'react-icons/lib/md';
+import createReactClass from 'create-react-class';
+import * as IconFa from 'react-icons/fa';
+import * as IconMd from 'react-icons/md';
 
 require('../sass/SweetToolbar.sass');
 
 
-export default React.createClass({
+export default createReactClass({
   getInitialState() {
     return {
       initConfigLen: this.props.initConfig.length,

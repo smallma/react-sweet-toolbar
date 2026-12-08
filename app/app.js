@@ -1,5 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 
 import SweetToolbar from "./components/SweetToolbar.js";
 
@@ -59,9 +59,6 @@ const initConfig = [
   }
 ];
 
-ReactDOM.render(
-  <div style={styles.main}>
+createRoot(document.getElementById("react")).render(<div style={styles.main}>
     <SweetToolbar initConfig={initConfig} />
-  </div>,
-  document.getElementById("react")
-);
+  </div>);

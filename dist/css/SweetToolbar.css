@@ -1,80 +1,102 @@
-@keyframes jump {
-  0% {
-    transform: scale(0.1); }
-  60% {
-    transform: scale(1.4); }
-  90% {
-    transform: scale(0.8); }
+@keyframes mainIconClicked {
+  40% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.4);
+  }
+  87% {
+    transform: scale(1.2);
+  }
   100% {
-    transform: scale(1); } }
-
-.sweet__search .btn__search svg {
-  color: #ffffff; }
-
-.sweet__search input, .sweet__search .btn__search, .sweet__search .btn__search svg {
-  display: inline-block;
-  vertical-align: middle; }
-
-.sweet__search input {
-  transition: all 220ms ease-out; }
-
-.sweet__search .btn__search * {
-  transition: all 80ms ease; }
-
-.sweet__search input {
-  height: 60px;
-  width: 0;
-  padding: 0;
-  border: 0;
-  font-size: 18px; }
-  .sweet__search input:focus {
-    outline: none; }
-  .sweet__search input.active {
-    padding-left: 18px;
-    width: 245px; }
-  .sweet__search input.ready {
-    box-shadow: 0 3px 5px #b5b4b4; }
-
-.sweet__search .btn__search {
-  position: relative;
-  width: 60px;
-  height: 60px;
-  color: #ffffff;
-  font-size: 28px;
-  background-color: #00c6ff; }
-  .sweet__search .btn__search.click svg {
-    animation-name: jump;
-    animation-duration: 500ms;
-    animation-iteration-count: 1; }
-  .sweet__search .btn__search.ready {
-    box-shadow: 0 3px 5px #b5b4b4; }
-    .sweet__search .btn__search.ready:before {
-      content: '';
-      position: absolute;
-      left: -30px;
-      border-color: transparent #f3f3f3 #f3f3f3 transparent;
-      border-style: solid solid solid solid;
-      border-width: 30px 15px;
-      height: 0px;
-      width: 0px; }
-  .sweet__search .btn__search.search {
-    background-color: #00a6fe;
-    font-size: 18px; }
-    .sweet__search .btn__search.search svg {
-      top: 20px;
-      margin-left: -9px; }
-
-.sweet__search .icon__search {
-  top: 15px;
-  left: 50%;
-  margin-left: -14px; }
-
-.sweet__search .icon__loading {
-  top: 12px;
-  left: 13px; }
-
-.sweet__search .icon__search, .sweet__search .icon__loading {
+    transform: scale(1);
+  }
+}
+@keyframes mainSvgClicked {
+  0% {
+    background-color: white;
+    color: black;
+  }
+  40% {
+    background-color: black;
+    color: white;
+  }
+  100% {
+    background-color: white;
+    color: black;
+  }
+}
+@keyframes mainIconHide {
+  0% {
+    display: block;
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    display: none;
+  }
+}
+@keyframes subIconShow {
+  0% {
+    transform: scale(0.3) translateX(-60px);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  80% {
+    transform: scale(1);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.sweet-toolbar .icon-main svg, .sweet-toolbar .icon-sub svg, .sweet-toolbar .icon-cancel svg {
+  margin: 0 5px;
+  padding: 20px;
+  color: black;
+  font-size: 26px;
+  border-radius: 50%;
+  box-shadow: 0 4px 19px 0px lightgray;
+  background-color: white;
+}
+.sweet-toolbar .icon-main {
   position: absolute;
-  opacity: 1; }
-  .sweet__search .icon__search.disable, .sweet__search .icon__loading.disable {
-    opacity: 0 !important; }
+}
+.sweet-toolbar .icon-main.clicked {
+  animation-name: mainIconClicked;
+  animation-duration: 500ms;
+  animation-iteration-count: 1;
+}
+.sweet-toolbar .icon-main.clicked svg {
+  animation-name: mainSvgClicked;
+  animation-duration: 400ms;
+  animation-iteration-count: 1;
+}
+.sweet-toolbar .icon-main.hide {
+  animation-name: mainIconHide;
+  animation-duration: 100ms;
+  animation-iteration-count: 1;
+}
+.sweet-toolbar .icon-sub {
+  display: inline-block;
+}
+.sweet-toolbar .icon-sub.show {
+  animation-name: subIconShow;
+  animation-iteration-count: 1;
+}
+.sweet-toolbar .icon-cancel {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0) translateX(-60px);
+  transition: transform 100ms ease;
+}
+.sweet-toolbar .icon-cancel.show {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+}
+.sweet-toolbar .hide {
+  display: none;
+}

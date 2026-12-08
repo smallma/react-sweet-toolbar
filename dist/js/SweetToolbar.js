@@ -1,172 +1,133 @@
-'use strict';
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __commonJS = (cb, mod) => function __require() {
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e) {
+    throw mod = 0, e;
+  }
+};
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-Object.defineProperty(exports, "__esModule", {
-  value: true
+// app/sass/SweetToolbar.sass
+var require_SweetToolbar = __commonJS({
+  "app/sass/SweetToolbar.sass"() {
+  }
 });
 
-var _react = require('react');
-
-var _react2 = _interopRequireDefault(_react);
-
-var _classnames = require('classnames');
-
-var _classnames2 = _interopRequireDefault(_classnames);
-
-var _reactDom = require('react-dom');
-
-var _reactDom2 = _interopRequireDefault(_reactDom);
-
-var _search = require('react-icons/lib/fa/search');
-
-var _search2 = _interopRequireDefault(_search);
-
-var _reactLoading = require('react-loading');
-
-var _reactLoading2 = _interopRequireDefault(_reactLoading);
-
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-// require('../sass/SweetSearch.sass');
-
-exports.default = _react2.default.createClass({
-  displayName: 'SweetToolbar',
-  getInitialState: function getInitialState() {
+// app/components/SweetToolbar.js
+var SweetToolbar_exports = {};
+__export(SweetToolbar_exports, {
+  default: () => SweetToolbar_default
+});
+module.exports = __toCommonJS(SweetToolbar_exports);
+var import_react = __toESM(require("react"));
+var import_classnames = __toESM(require("classnames"));
+var import_create_react_class = __toESM(require("create-react-class"));
+var IconFa = __toESM(require("react-icons/fa"));
+var IconMd = __toESM(require("react-icons/md"));
+require_SweetToolbar();
+var SweetToolbar_default = (0, import_create_react_class.default)({
+  getInitialState() {
     return {
-      isInputActive: false,
-      isInputReady: false,
-      isBtnSearchClick: false,
-      isBtnSearchReady: false,
-      isDisableIconSearch: false,
-      isDisableIconLoading: true
+      initConfigLen: this.props.initConfig.length,
+      isMainIconHide: false,
+      isMainIconClicked: false,
+      isSubIconHide: true,
+      isSubIconShow: false,
+      isCancelIconClicked: false,
+      isCancelIconShow: false
     };
   },
-  componentWillMount: function componentWillMount() {
-    if (typeof this.props.cancel === 'function') {
-      // parse function endSearch to props function cancel from app.jsx
-      this.props.cancel(this._endSearch);
-    }
+  componentWillMount() {
   },
-
-
-  // Show Search
-  _showSearch: function _showSearch() {
-    var that = this;
-
-    console.log('handleClick: enable input');
+  _handleMainIconClick: function() {
+    console.log("Click Main icon");
+    const that = this;
     this.setState({
-      isBtnSearchClick: true
+      isMainIconClicked: true
     });
-
-    setTimeout(function () {
+    setTimeout(function() {
       that.setState({
-        isInputActive: true
+        isMainIconClicked: false,
+        isMainIconHide: true,
+        isSubIconHide: false,
+        isSubIconShow: true
       });
-    }, 600);
-
-    setTimeout(function () {
+    }, 520);
+    setTimeout(function() {
       that.setState({
-        isInputReady: true,
-        isBtnSearchClick: false,
-        isBtnSearchReady: true
+        isCancelIconShow: true
       });
-    }, 750);
+    }, that.state.initConfigLen * 50 + 320);
   },
-
-  // End Search
-  _endSearch: function _endSearch() {
-    var that = this;
-    var inputDom = _reactDom2.default.findDOMNode(this.refs.theInput);
-
+  _handleSubIconClick: function(clickFn) {
+    console.log("click");
+    if (typeof clickFn === "function") {
+      clickFn();
+    }
+  },
+  _handleCancelIconClick: function() {
+    console.log("Click cancel icon");
+    const that = this;
     this.setState({
-      isInputActive: false,
-      isInputReady: false,
-
-      isBtnSearchClick: true,
-      isBtnSearchReady: false,
-
-      isDisableIconSearch: false,
-      isDisableIconLoading: true
+      isCancelIconClicked: true
     });
-
-    setTimeout(function () {
-      // empty input
-      inputDom.value = '';
-
+    setTimeout(function() {
       that.setState({
-        isBtnSearchClick: false
-        // isBtnSearchReady: false,
+        isMainIconHide: false,
+        isSubIconHide: true,
+        isSubIconShow: false,
+        isCancelIconShow: false,
+        isCancelIconClicked: false
       });
-    }, 600);
+    }, that.state.initConfigLen * 50 + 100);
   },
-
-  _handleSearch: function _handleSearch() {
-    var that = this;
-    var inputDom = _reactDom2.default.findDOMNode(this.refs.theInput);
-    var inputValue = inputDom.value;
-
-    this.setState({
-      isBtnSearchClick: true,
-      isBtnSearchReady: true
+  _genRows: function(initConfig) {
+    const that = this;
+    let result = [];
+    let index = 0;
+    initConfig.forEach(function(config) {
+      const defaultClasses = "icon-sub sub-" + index + " " + config.iconName;
+      const Icon = IconFa[config.iconName];
+      const style = {
+        animationDuration: index * 50 + 100 + "ms"
+      };
+      let subIconClassed = (0, import_classnames.default)(defaultClasses, { "hide": that.state.isSubIconHide, "show": that.state.isSubIconShow });
+      result.push(
+        /* @__PURE__ */ import_react.default.createElement("div", { key: "icon-sub--" + index, style, className: subIconClassed, onClick: that._handleSubIconClick.bind(that, config.clickFn) }, /* @__PURE__ */ import_react.default.createElement(Icon, null))
+      );
+      index = index + 1;
     });
-
-    setTimeout(function () {
-      that.setState({
-        isBtnSearchClick: false,
-        isDisableIconSearch: true,
-        isDisableIconLoading: false
-      });
-    }, 250);
-
-    if (typeof this.props.search === 'function') {
-      this.props.search(inputValue, this._endSearch);
-    } else {
-      console.error('Props search is not a function');
-    }
+    return result;
   },
-
-  _clickEvents: function _clickEvents() {
-    // Handle Search Event
-    if (this.state.isInputReady) {
-      this._handleSearch();
-      return;
-    }
-
-    // Show Search Animation
-    this._showSearch.apply(this);
-    _reactDom2.default.findDOMNode(this.refs.theInput).focus();
-  },
-
-  _handleClick: function _handleClick() {
-    this._clickEvents();
-  },
-
-  _handleKeyPress: function _handleKeyPress(e) {
-    if (e.key === 'Enter') {
-      console.log('Submit by Enter');
-      this._clickEvents();
-    }
-  },
-
-  render: function render() {
-    var inputClass = (0, _classnames2.default)({ 'active': this.state.isInputActive, 'ready': this.state.isInputReady });
-    var btnClass = (0, _classnames2.default)('btn__search', { 'click': this.state.isBtnSearchClick, 'ready': this.state.isBtnSearchReady });
-    var iconSearchClass = (0, _classnames2.default)('icon__search', { 'disable': this.state.isDisableIconSearch });
-    var iconLoadingClass = (0, _classnames2.default)('icon__loading', { 'disable': this.state.isDisableIconLoading });
-
-    return _react2.default.createElement(
-      'div',
-      { className: 'sweet__search' },
-      _react2.default.createElement('input', { ref: 'theInput', className: inputClass, type: 'text', name: 'search', onKeyPress: this._handleKeyPress }),
-      _react2.default.createElement(
-        'div',
-        { className: btnClass, onClick: this._handleClick },
-        _react2.default.createElement(_search2.default, { className: iconSearchClass, color: '#e3e3e3' }),
-        _react2.default.createElement(
-          'div',
-          { className: iconLoadingClass },
-          _react2.default.createElement(_reactLoading2.default, { type: 'spinningBubbles', width: '33px' })
-        )
-      )
-    );
+  render: function() {
+    let mainIconClasses = (0, import_classnames.default)("icon-main share", { "hide": this.state.isMainIconHide, "clicked": this.state.isMainIconClicked });
+    let cancelIconClasses = (0, import_classnames.default)("icon-cancel close", { "show": this.state.isCancelIconShow, "clicked": this.state.isCancelIconClicked });
+    return /* @__PURE__ */ import_react.default.createElement("div", { className: "sweet-toolbar" }, /* @__PURE__ */ import_react.default.createElement("div", { className: mainIconClasses, onClick: this._handleMainIconClick }, /* @__PURE__ */ import_react.default.createElement(IconMd.MdShare, null)), this._genRows(this.props.initConfig), /* @__PURE__ */ import_react.default.createElement("div", { className: cancelIconClasses, onClick: this._handleCancelIconClick }, /* @__PURE__ */ import_react.default.createElement(IconMd.MdClose, null)));
   }
 });
